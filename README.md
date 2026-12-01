@@ -16,7 +16,7 @@ Symlink the repository into your FreeCAD user Mod directory. Find that directory
 `~/.local/share/FreeCAD/` or `~/.local/share/FreeCAD/v1-1/`.
 
 ```sh
-ln -s /path/to/freecad-vcarve "<UserAppData>/Mod/freecad-vcarve"
+ln -s /path/to/freecad-v-carving "<UserAppData>/Mod/freecad-v-carving"
 ```
 
 Restart FreeCAD. Addon Manager: a custom repository URL will be added here once the repository is

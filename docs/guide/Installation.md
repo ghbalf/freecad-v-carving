@@ -9,14 +9,14 @@ V-Carve Flat is a pure-Python addon for FreeCAD's CAM workbench. It needs nothin
 |---|---|
 | FreeCAD | 1.0.0 or newer. Tested with 1.0.2, 1.1.1, 1.1.4 and 26.3rc2 |
 | Workbench | CAM (built into FreeCAD; called Path before 1.0) |
-| Operating system | Tested on Linux. Windows and macOS should work, as the addon is pure Python, but are untested so far: please [report](https://github.com/ghbalf/freecad-vcarve/issues) how it goes |
+| Operating system | Tested on Linux. Windows and macOS should work, as the addon is pure Python, but are untested so far: please [report](https://github.com/ghbalf/freecad-v-carving/issues) how it goes |
 
 ## Option 1: Addon Manager (recommended)
 
 V-Carve Flat is not in FreeCAD's addon catalogue yet, so add its repository to the Addon Manager once:
 
 1. **Edit → Preferences → Addon Manager**.
-2. Under **Custom repositories**, add a row: repository `https://github.com/ghbalf/freecad-vcarve`, branch `main`.
+2. Under **Custom repositories**, add a row: repository `https://github.com/ghbalf/freecad-v-carving`, branch `main`.
 3. Press **OK**, then open **Tools → Addon manager**.
 4. Find **V-Carve Flat**, select it and press **Install**.
 5. Restart FreeCAD.
@@ -26,7 +26,7 @@ The Addon Manager also shows when an update is available, and uninstalls the add
 ## Option 2: Download a release
 
 1. Download the **Source code (zip)** of the latest release from the
-   [Releases page](https://github.com/ghbalf/freecad-vcarve/releases).
+   [Releases page](https://github.com/ghbalf/freecad-v-carving/releases).
 2. Find your FreeCAD user data folder: open **View → Panels → Python console** and enter
    ```python
    App.getUserAppDataDir()
@@ -34,7 +34,7 @@ The Addon Manager also shows when an update is available, and uninstalls the add
    It is for example `~/.local/share/FreeCAD/` (Linux, FreeCAD 1.0), `~/.local/share/FreeCAD/v1-1/`
    (Linux, 1.1), `%APPDATA%\FreeCAD\` (Windows) or `~/Library/Application Support/FreeCAD/` (macOS).
 3. Extract the zip into the `Mod` folder inside it (create `Mod` if it does not exist) and rename the
-   extracted folder to `freecad-vcarve`, so that you get `<user data>/Mod/freecad-vcarve/package.xml`.
+   extracted folder to `freecad-v-carving`, so that you get `<user data>/Mod/freecad-v-carving/package.xml`.
 4. Restart FreeCAD.
 
 To update, replace the folder with a newer release; to uninstall, delete it.
@@ -42,8 +42,8 @@ To update, replace the folder with a newer release; to uninstall, delete it.
 ## Option 3: Git checkout (to follow development)
 
 ```sh
-git clone https://github.com/ghbalf/freecad-vcarve.git
-ln -s "$PWD/freecad-vcarve" "<user data>/Mod/freecad-vcarve"
+git clone https://github.com/ghbalf/freecad-v-carving.git
+ln -s "$PWD/freecad-v-carving" "<user data>/Mod/freecad-v-carving"
 ```
 
 `git pull` and a FreeCAD restart then update it. On Windows, clone straight into the `Mod` folder
@@ -61,7 +61,7 @@ From left to right: **V-Carve Flat**, **V-Carve Clearance**, **V-Carve Pair**, *
 They are greyed out until the document has a CAM Job.
 
 Nothing there? Open **View → Panels → Report view** and restart FreeCAD: an addon that fails to load
-says why there. Check that the folder is named `freecad-vcarve` and sits directly in `Mod` (not
-`Mod/freecad-vcarve/freecad-vcarve`).
+says why there. Check that the folder is named `freecad-v-carving` and sits directly in `Mod` (not
+`Mod/freecad-v-carving/freecad-v-carving`).
 
 Next: [Getting started](Getting-Started.md).

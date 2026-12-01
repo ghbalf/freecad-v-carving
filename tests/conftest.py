@@ -22,7 +22,7 @@ def fc_env(tmp_path):
     FreeCAD config and data are never read or written. The repo is linked as an addon."""
     home = tmp_path / "home"
     (home / "Mod").mkdir(parents=True)
-    (home / "Mod" / "freecad-vcarve").symlink_to(REPO)
+    (home / "Mod" / "freecad-v-carving").symlink_to(REPO)
     return dict(os.environ, HOME=str(tmp_path), FREECAD_USER_HOME=str(home), FREECAD_USER_DATA=str(home),
                 FREECAD_USER_TEMP=str(tmp_path / "temp"), XDG_CONFIG_HOME=str(tmp_path / "xdg"),
                 XDG_DATA_HOME=str(tmp_path / "xdg"), XDG_CACHE_HOME=str(tmp_path / "xdg"),

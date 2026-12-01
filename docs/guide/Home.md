@@ -32,4 +32,4 @@ through the usual Jobs, tool controllers, simulator and post processors.
 
 V-Carve Flat is free software under the LGPL-2.1-or-later, written by alf and Claude (Anthropic). It is a
 clean-room implementation, inspired by F-Engrave and commercial V-carving tools; no code was copied from
-them. Source, releases and issues: <https://github.com/ghbalf/freecad-vcarve>.
+them. Source, releases and issues: <https://github.com/ghbalf/freecad-v-carving>.
