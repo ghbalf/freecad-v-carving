@@ -97,6 +97,6 @@ mark; recompute it to try again. A cancelled Check Inlay Fit or V-Carve Inlay ch
 
 ## Reporting a problem
 
-Open an [issue](https://github.com/ghbalf/freecad-vcarve/issues) with your FreeCAD version
+Open an [issue](https://github.com/ghbalf/freecad-v-carving/issues) with your FreeCAD version
 (Help → About FreeCAD → Copy to clipboard), the report view's messages and, if you can, the `.FCStd`
 file.

@@ -27,7 +27,7 @@ def launch(apprun):
     with tempfile.TemporaryDirectory() as tmp:
         home = Path(tmp, "home")
         (home / "Mod").mkdir(parents=True)
-        (home / "Mod" / "freecad-vcarve").symlink_to(here.parent.parent)
+        (home / "Mod" / "freecad-v-carving").symlink_to(here.parent.parent)
         cfg = Path(tmp, "user.cfg")
         cfg.write_text(USER_CFG)
         env = dict(os.environ, HOME=tmp, FREECAD_USER_HOME=str(home), FREECAD_USER_DATA=str(home),
@@ -58,7 +58,7 @@ from pivy import coin
 from PySide import QtCore, QtGui
 
 OUT = os.environ["VCARVE_SHOTS"]
-REPO = os.path.join(os.environ["FREECAD_USER_HOME"], "Mod", "freecad-vcarve")
+REPO = os.path.join(os.environ["FREECAD_USER_HOME"], "Mod", "freecad-v-carving")
 sys.path.insert(0, os.path.join(REPO, "tests", "fc"))
 WOOD = np.array([236, 214, 172])  # maple
 

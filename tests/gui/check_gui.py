@@ -18,7 +18,7 @@ import Path
 from PySide import QtCore, QtGui
 
 # The addon link made by tests/test_gui.py; gives the test helpers without relying on __file__.
-sys.path.insert(0, os.path.join(os.environ["FREECAD_USER_HOME"], "Mod", "freecad-vcarve", "tests", "fc"))
+sys.path.insert(0, os.path.join(os.environ["FREECAD_USER_HOME"], "Mod", "freecad-v-carving", "tests", "fc"))
 NAMES = ["CAM_VCarveFlat", "CAM_VCarveClearance", "CAM_VCarvePair", "CAM_VCarvePlug", "CAM_VCarveInlay",
          "CAM_VCarveFit", "CAM_VCarvePhoto"]
 
