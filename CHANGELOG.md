@@ -4,6 +4,8 @@ All notable changes to V-Carve Flat. The format follows [Keep a Changelog](https
 
 ## [Unreleased]
 
+## [0.4.5] - 2026-12-02
+
 ### Changed
 - The GitHub repository is now `ghbalf/freecad-v-carving` (was `freecad-vcarve`), to keep clear of Vectric's
   VCarve product name. The old URL redirects, so existing installs keep updating. For a new install use the
@@ -116,7 +118,8 @@ All notable changes to V-Carve Flat. The format follows [Keep a Changelog](https
   step over, allowance), and a command that creates both ops as a pair.
 - GUI commands, task panels and CAM toolbar integration; tested on FreeCAD 1.0.2, 1.1.x and 26.3.
 
-[Unreleased]: https://github.com/ghbalf/freecad-v-carving/compare/v0.4.4...HEAD
+[Unreleased]: https://github.com/ghbalf/freecad-v-carving/compare/v0.4.5...HEAD
+[0.4.5]: https://github.com/ghbalf/freecad-v-carving/releases/tag/v0.4.5
 [0.4.4]: https://github.com/ghbalf/freecad-v-carving/releases/tag/v0.4.4
 [0.4.3]: https://github.com/ghbalf/freecad-v-carving/releases/tag/v0.4.3
 [0.4.2]: https://github.com/ghbalf/freecad-v-carving/releases/tag/v0.4.2
