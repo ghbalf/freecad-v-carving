@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: LGPL-2.1-or-later
+# SPDX-License-Identifier: LGPL-2.1-or-later OR MIT
 # Authors: alf and Claude (Anthropic)
 """Reading a FreeCAD image plane: its pixels, and where it lies over the XY plane."""
 import os

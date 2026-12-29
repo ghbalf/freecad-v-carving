@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: LGPL-2.1-or-later
+# SPDX-License-Identifier: LGPL-2.1-or-later OR MIT
 # Authors: alf and Claude (Anthropic)
 """V-Carve Flat GUI hook: lightweight commands plus a CAM toolbar/menu manipulator.
 The CAM machinery (vcarve_flat.gui.commands) is imported only when a command runs.

@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: LGPL-2.1-or-later
+# SPDX-License-Identifier: LGPL-2.1-or-later OR MIT
 # Authors: alf and Claude (Anthropic)
 """The Fit object: the marks of a Check Inlay Fit run, kept (never re-simulated) until the checked paths change."""
 import FreeCAD as App

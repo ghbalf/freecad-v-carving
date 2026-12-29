@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- SPDX-License-Identifier: LGPL-2.1-or-later -->
+<!-- SPDX-License-Identifier: LGPL-2.1-or-later OR MIT -->
 <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
   <rect x="3" y="3" width="58" height="58" rx="2" fill="#c4a07a" stroke="#3b2f24" stroke-width="2"/>
   <g fill="none" stroke="#3b2f24" stroke-linecap="round">

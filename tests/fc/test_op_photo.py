@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: LGPL-2.1-or-later
+# SPDX-License-Identifier: LGPL-2.1-or-later OR MIT
 # Authors: alf and Claude (Anthropic)
 """The V-Carve Photo op: depth along lines, hatch and custom vectors follows an image plane's darkness."""
 import math
