@@ -7,7 +7,7 @@ V-Carve Flat is a pure-Python addon for FreeCAD's CAM workbench. It needs nothin
 
 | | |
 |---|---|
-| FreeCAD | 1.0.0 or newer. Tested with 1.0.2, 1.1.1, 1.1.4 and 26.3rc2 |
+| FreeCAD | 1.0.0 or newer. Tested with 1.0.2, 1.1.1, 1.1.4 and 26.3 |
 | Workbench | CAM (built into FreeCAD; called Path before 1.0) |
 | Operating system | Tested on Linux. Windows and macOS should work, as the addon is pure Python, but are untested so far: please [report](https://github.com/ghbalf/freecad-v-carving/issues) how it goes |
 
