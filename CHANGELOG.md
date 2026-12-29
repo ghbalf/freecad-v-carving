@@ -4,6 +4,8 @@ All notable changes to V-Carve Flat. The format follows [Keep a Changelog](https
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-29
+
 ### Added
 - The addon is now also available under the MIT license: use it under LGPL-2.1-or-later or MIT, at your
   choice. Versions up to 0.4.5 stay LGPL-2.1-or-later only.
@@ -126,7 +128,8 @@ All notable changes to V-Carve Flat. The format follows [Keep a Changelog](https
   step over, allowance), and a command that creates both ops as a pair.
 - GUI commands, task panels and CAM toolbar integration; tested on FreeCAD 1.0.2, 1.1.x and 26.3.
 
-[Unreleased]: https://github.com/ghbalf/freecad-v-carving/compare/v0.4.5...HEAD
+[Unreleased]: https://github.com/ghbalf/freecad-v-carving/compare/v0.5.0...HEAD
+[0.5.0]: https://github.com/ghbalf/freecad-v-carving/releases/tag/v0.5.0
 [0.4.5]: https://github.com/ghbalf/freecad-v-carving/releases/tag/v0.4.5
 [0.4.4]: https://github.com/ghbalf/freecad-v-carving/releases/tag/v0.4.4
 [0.4.3]: https://github.com/ghbalf/freecad-v-carving/releases/tag/v0.4.3
