@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: LGPL-2.1-or-later
+# SPDX-License-Identifier: LGPL-2.1-or-later OR MIT
 # Authors: alf and Claude (Anthropic)
 """create_inlay: sets up a V-carve inlay, a pocket Job and a plug Job, each with its pair."""
 import FreeCAD as App

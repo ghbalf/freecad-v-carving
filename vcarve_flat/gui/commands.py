@@ -1,9 +1,10 @@
-# SPDX-License-Identifier: LGPL-2.1-or-later
+# SPDX-License-Identifier: LGPL-2.1-or-later OR MIT
 # Authors: alf and Claude (Anthropic)
 """GUI commands creating the V-Carve ops and checking an inlay's fit, and their view providers.
 
-PathOpGui.SetupOperation/Create hardcode CAM's own ViewProvider, so create() mirrors Create
-with ours. The FreeCAD command names are registered by InitGui.py, which delegates here."""
+CAM's own creation command hardcodes its view provider, so the commands here attach ours. The
+FreeCAD command names are registered by InitGui.py, which delegates here."""
+import contextlib
 import os
 
 import FreeCAD as App
@@ -70,27 +71,33 @@ def _attach(obj, res, delete_on_reject=True):
     obj.ViewObject.Visibility = True
 
 
-def create(res):
-    """PathOpGui.Create with our view provider and op specific 'no tool controller' messages."""
+@contextlib.contextmanager
+def _undo_step(name):
+    """Make the block's changes to the active document one undo step, or none of them if it raises."""
     doc = App.ActiveDocument
-    doc.openTransaction("Create %s" % res.name)
+    doc.openTransaction(name)
     try:
-        obj = res.objFactory(res.name, obj=None, parentJob=res.job)
-        _attach(obj, res)
-        doc.commitTransaction()
-        obj.ViewObject.Document.setEdit(obj.ViewObject, 0)  # the base page imports the selection
-        return obj
-    except (PathUtils.PathNoTCExistsException, PathOp.PathNoTCException):
+        yield doc
+    except Exception:
         doc.abortTransaction()
         doc.recompute()
-        _warn(translate("CAM_VCarve", _NO_TC[res.name]))
-    return None
+        raise
+    doc.commitTransaction()
 
 
 class _OpCommand(PathOpGui.CommandPathOp):
     def Activated(self):
-        self.res.job = _find_job()
-        return create(self.res) if self.res.job else None
+        job = _find_job()
+        if job is None:
+            return
+        try:
+            with _undo_step(f"Create {self.res.name}"):
+                op = self.res.objFactory(self.res.name, parentJob=job)
+                _attach(op, self.res)
+        except (PathUtils.PathNoTCExistsException, PathOp.PathNoTCException):
+            _warn(translate("CAM_VCarve", _NO_TC[self.res.name]))
+            return
+        op.ViewObject.Document.setEdit(op.ViewObject, 0)  # the base page imports the selection
 
 
 def _add_selection(op, job):
@@ -127,22 +134,16 @@ class _PairCommand:
         job = _find_job()
         if job is None:
             return
-        doc = App.ActiveDocument
-        doc.openTransaction("Create V-Carve pair")
         try:
-            clearance, vcarve = op_clearance.create_pair(job)
-            _add_selection(vcarve, job)
-            # Cancel must not delete the V-carve op the clearance op links to (nor re-import the selection)
-            _attach(clearance, self.clearance_res, False)
-            _attach(vcarve, self.vcarve_res, False)
+            with _undo_step("Create V-Carve pair") as doc:
+                clearance, vcarve = op_clearance.create_pair(job)
+                _add_selection(vcarve, job)
+                # Cancel must not delete the V-carve op the clearance op links to (nor re-import the selection)
+                _attach(clearance, self.clearance_res, False)
+                _attach(vcarve, self.vcarve_res, False)
         except ValueError as e:
-            doc.abortTransaction()
             _warn(translate("CAM_VCarve", str(e)))
             return
-        except Exception:
-            doc.abortTransaction()
-            raise
-        doc.commitTransaction()
         doc.recompute()
         # Edit once the command returned: inside it, FreeCAD defers our commit and the panel would
         # join the creation transaction, so Cancel would undo the whole pair.

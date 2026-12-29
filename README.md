@@ -288,5 +288,8 @@ alf and Claude (Anthropic), who designed, wrote and tested this addon together.
 
 ## License
 
-LGPL-2.1-or-later, see `LICENSE`. This is a clean-room implementation, inspired by F-Engrave and
-commercial V-carving tools; no code was copied from them.
+LGPL-2.1-or-later (see `LICENSE`) or MIT (see `LICENSE-MIT`), at your choice. Versions up to 0.4.5 are
+LGPL-2.1-or-later only. FreeCAD, whose CAM modules the addon uses, stays under its own LGPL.
+
+This is a clean-room implementation, inspired by F-Engrave and commercial V-carving tools; no code was
+copied from them.

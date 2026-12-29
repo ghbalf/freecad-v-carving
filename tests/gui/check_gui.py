@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: LGPL-2.1-or-later
+# SPDX-License-Identifier: LGPL-2.1-or-later OR MIT
 # Authors: alf and Claude (Anthropic)
 """Offscreen GUI check, run as: freecad tests/gui/check_gui.py (see tests/test_gui.py).
 Prints GUI-CHECK-OK and exits 0 on success; prints the traceback and exits 1 otherwise."""
@@ -277,6 +277,7 @@ def main():
         assert name in entries or text in entries, f"{name} not in toolbar: {sorted(entries)}"
 
     import Path.Main.Gui.Job as JobGui
+    import Path.Op.Base as PathOp
     import Path.Tool.Controller as Controller
     import PathScripts.PathUtils as PathUtils
     from helpers import _tool, make_sketch
@@ -363,6 +364,16 @@ def main():
         pass
     assert len(job.Operations.Group) == count and len(doc.Objects) == objects, \
         f"failed pair creation left objects: {[o.Name for o in doc.Objects]}"
+
+    command, warnings[:] = commands.register()["CAM_VCarveFlat"], []
+
+    def no_tool_controller(name, **_):
+        doc.addObject("Path::FeaturePython", name)
+        raise PathOp.PathNoTCException()
+    with mock.patch.object(command.res, "objFactory", no_tool_controller):
+        command.Activated()
+    assert len(warnings) == 1 and "V-bit" in warnings[0], warnings
+    assert len(doc.Objects) == objects, f"op without a tool controller left: {[o.Name for o in doc.Objects]}"
 
     Gui.Selection.clearSelection()
     Gui.Selection.addSelection(clone, "Edge1")

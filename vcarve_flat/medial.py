@@ -1,13 +1,12 @@
-# SPDX-License-Identifier: LGPL-2.1-or-later
+# SPDX-License-Identifier: LGPL-2.1-or-later OR MIT
 # Authors: alf and Claude (Anthropic)
-"""Medial axis of a face (Path.Voronoi) -> V-carve polylines with flat-depth clamping."""
+"""Medial axis of a face (by CAM's Vcarve op) -> V-carve polylines with flat-depth clamping."""
 import math
+from types import SimpleNamespace
 
 import FreeCAD as App
 import numpy as np
-import Path
-from Path.Op.Vcarve import (BORDERLINE, COLINEAR, EXTERIOR1, EXTERIOR2, PRIMARY, SECONDARY, TWIN,
-                            _collectVoronoiWires)
+from Path.Op.Vcarve import ObjectVcarve
 
 from .clearing import corner_kites, corners, inner_corners, offset_faces
 from .geom import (depth_for_radius, distances_to_segments, drop_collinear, drop_floor_runs, flat_radius,
@@ -33,28 +32,26 @@ def _chord(a, b, step) -> list:
     return list(zip(np.linspace(a[0], b[0], n), np.linspace(a[1], b[1], n)))
 
 
+class _Outline:
+    """What CAM's Vcarve op reads of a face, with the boundary given as segments: CAM would discretize the
+    face's own wires, and their collinear points give degenerate Voronoi parabolas."""
+
+    def __init__(self, face, segments):
+        self.BoundBox, self.Surface, self.isPartOfDomain = face.BoundBox, face.Surface, face.isPartOfDomain
+        starts = np.flatnonzero((segments[1:, 0] != segments[:-1, 1]).any(axis=1)) + 1
+        self.Wires = [SimpleNamespace(discretize=lambda pts=[App.Vector(*p, 0) for p in loop[:, 0]], **_: pts)
+                      for loop in np.split(segments, starts)]
+
+    def isInside(self, point, _tolerance, _on_face):  # FreeCAD 1.0 asks this, much slower on a real face
+        return self.isPartOfDomain(*self.Surface.parameter(App.Vector(point)))
+
+
 def medial_polylines(face, segments, colinear_deg: float, step: float) -> list:
-    vd = Path.Voronoi.Diagram()
-    for a, b in segments:
-        vd.addSegment(App.Vector(*a, 0), App.Vector(*b, 0))
-    vd.construct()
-    for e in vd.Edges:
-        if e.isPrimary():
-            e.Color = BORDERLINE if e.isBorderline() else PRIMARY
-        else:
-            e.Color = SECONDARY
-    # Order of FreeCAD >= 1.1 (colinear before exterior); 1.0 colors colinear last.
-    vd.colorColinear(COLINEAR, colinear_deg)
-    z = face.BoundBox.ZMin
-
-    def exterior(v):
-        return not face.isPartOfDomain(*face.Surface.parameter(App.Vector(v.toPoint(z))))
-
-    vd.colorExterior(EXTERIOR1)
-    vd.colorExterior(EXTERIOR2, exterior)
-    vd.colorTwins(TWIN)
+    outline, z = _Outline(face, segments), face.BoundBox.ZMin
+    settings = SimpleNamespace(Discretize=step, Colinear=colinear_deg, Tolerance=0.0)
+    wires, = ObjectVcarve.buildMedialWires(SimpleNamespace(), settings, [outline]).values()
     out = []
-    for wire in _collectVoronoiWires(vd):
+    for wire in wires:
         pts = []
         for edge in wire:
             shape = edge.toShape()

@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: LGPL-2.1-or-later
+# SPDX-License-Identifier: LGPL-2.1-or-later OR MIT
 # Authors: alf and Claude (Anthropic)
 """Photo V-carve without FreeCAD: image darkness, sampling it in mm, lines over it and the cuts along them."""
 import numpy as np

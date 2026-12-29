@@ -4,6 +4,14 @@ All notable changes to V-Carve Flat. The format follows [Keep a Changelog](https
 
 ## [Unreleased]
 
+### Added
+- The addon is now also available under the MIT license: use it under LGPL-2.1-or-later or MIT, at your
+  choice. Versions up to 0.4.5 stay LGPL-2.1-or-later only.
+
+### Changed
+- The V-bit's centre lines now come from CAM's own Vcarve operation instead of code adapted from it.
+  Recomputed toolpaths can differ from 0.4.5 by about 0.01 mm.
+
 ## [0.4.5] - 2026-12-02
 
 ### Changed
