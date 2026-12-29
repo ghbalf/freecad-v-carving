@@ -4,7 +4,7 @@ A FreeCAD CAM addon that V-carves 2D sketches to a **flat depth** and adds an **
 operation** for the floor. Think of the Vectric-style "flat depth + clearance" workflow: the V-bit
 cuts the sharp edges and the narrow strokes, the end mill removes the wide flat areas quickly.
 
-Supported FreeCAD versions: 1.0.2, 1.1.4 and 26.3rc2 (minimum 1.0.0).
+Supported FreeCAD versions: 1.0.2, 1.1.4 and 26.3 (minimum 1.0.0).
 
 **New here?** The [user guide](docs/guide/Home.md) covers installation and walks through carving a sign,
 an inlay and a photo, with screenshots.
