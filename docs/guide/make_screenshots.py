@@ -2,7 +2,9 @@
 # Authors: alf and Claude (Anthropic)
 """Builds the guide's examples in a real FreeCAD window and saves its screenshots to docs/guide/images.
 
-    python3 docs/guide/make_screenshots.py /path/to/squashfs-root/AppRun
+    python3 docs/guide/make_screenshots.py /path/to/squashfs-root/AppRun [example ...]
+
+Examples: text, inlay, photo, house_sign (needs FreeCAD 26.3); default: all.
 
 FreeCAD gets a throwaway user home with this repo linked as its only addon, so the shots show default
 preferences and your own FreeCAD configuration is untouched. Windows open on your desktop for a few minutes.
@@ -34,7 +36,10 @@ def launch(apprun):
                    FREECAD_USER_TEMP=str(Path(tmp, "temp")), XDG_CONFIG_HOME=str(Path(tmp, "xdg")),
                    XDG_DATA_HOME=str(Path(tmp, "xdg")), XDG_CACHE_HOME=str(Path(tmp, "xdg")),
                    LANG="en_US.UTF-8", LC_ALL="en_US.UTF-8", VCARVE_SHOTS=str(here / "images"),
+                   VCARVE_EXAMPLES=" ".join(sys.argv[2:] or ["text", "inlay", "photo", "house_sign"]),
                    VCARVE_SHOTS_LOG=str(Path(tmp, "shots.log")))
+        env["VCARVE_SIGN_FONT"] = subprocess.run(["fc-match", "-f", "%{file}", "P052:bold"], capture_output=True,
+                                                 text=True).stdout
         (here / "images").mkdir(exist_ok=True)
         res = subprocess.run([apprun, "freecad", "-u", str(cfg), __file__], env=env, cwd=tmp, timeout=900,
                              capture_output=True, text=True)
@@ -176,6 +181,145 @@ def text_example():
     close(doc)
 
 
+def sketch_text(sk, word, font, width, y):
+    """A Text constraint whose width line is centred on the Y axis. Returns its index."""
+    import Sketcher
+    V = App.Vector
+    line = sk.addGeometry(Part.LineSegment(V(-width / 2, y, 0), V(width / 2, y, 0)), True)
+    text = sk.addConstraint(Sketcher.Constraint("Text", [line, 0], word, font, False))
+    sk.setTextAndFont(text, word, font, False, False)
+    sk.addConstraint(Sketcher.Constraint("Symmetric", line, 1, line, 2, -2))
+    sk.addConstraint(Sketcher.Constraint("DistanceX", line, 1, line, 2, width))
+    sk.addConstraint(Sketcher.Constraint("DistanceY", -1, 1, line, 1, y))
+    return text
+
+
+def frame(sk, w, h, r):
+    """A rounded rectangle around the origin."""
+    V, Z = App.Vector, App.Vector(0, 0, 1)
+    x, y = w / 2, h / 2
+    for a, b in (((r - x, y), (x - r, y)), ((x, y - r), (x, r - y)),
+                 ((x - r, -y), (r - x, -y)), ((-x, r - y), (-x, y - r))):
+        sk.addGeometry(Part.LineSegment(V(*a), V(*b)))
+    for i, (cx, cy) in enumerate(((x - r, y - r), (r - x, y - r), (r - x, r - y), (x - r, r - y))):
+        sk.addGeometry(Part.ArcOfCircle(Part.Circle(V(cx, cy), Z, r), i * np.pi / 2, (i + 1) * np.pi / 2))
+
+
+def leaf(sk, x0, x1, y, bulge):
+    """Two arcs that meet in points at x0 and x1."""
+    V = App.Vector
+    for side in (bulge, -bulge):
+        sk.addGeometry(Part.Arc(V(x0, y), V((x0 + x1) / 2, y + side), V(x1, y)))
+
+
+def mouse(x, y, press=True, double=False):
+    """Move to the sketch point (x, y) in the 3D view, and click there."""
+    view = Gui.ActiveDocument.ActiveView
+    vp = view.graphicsView().viewport()
+    px, py = view.getPointOnViewport(App.Vector(x, y, 0))
+    pos = QtCore.QPointF(px, view.getSize()[1] - 1 - py) / vp.devicePixelRatio()
+    E, left, none = QtCore.QEvent, QtCore.Qt.LeftButton, QtCore.Qt.NoButton
+    events = [(E.MouseMove, none, none)]
+    if press:
+        events += [(E.MouseButtonPress, left, left), (E.MouseButtonRelease, left, none)]
+    if double:
+        events += [(E.MouseButtonDblClick, left, left), (E.MouseButtonRelease, left, none)]
+    for kind, button, buttons in events:
+        QtGui.QApplication.sendEvent(vp, QtGui.QMouseEvent(
+            kind, pos, QtCore.QPointF(vp.mapToGlobal(pos.toPoint())), button, buttons, QtCore.Qt.NoModifier))
+        if kind == E.MouseMove:
+            settle(200)
+
+
+def draw_name_shot(font):
+    """The Text tool at work: the first point is set, the name follows the mouse."""
+    doc = App.newDocument("Sign")
+    sk = doc.addObject("Sketcher::SketchObject", "Sign")
+    frame(sk, 134, 74, 10)
+    frame(sk, 129, 69, 7.5)
+    doc.recompute()
+    Gui.ActiveDocument.setEdit(sk)
+    settle(800)
+    window("house-1-text", panel=True)  # fits the view; saved again below
+    Gui.runCommand("Sketcher_CreateText")
+    settle()
+    form = next(w for w in Gui.getMainWindow().findChildren(QtGui.QWidget)
+                if "SketcherToolDefaultWidget" in w.objectName() and w.isVisible())
+    fonts = form.findChild(QtGui.QComboBox, "comboBox2")
+    fonts.setCurrentIndex(fonts.findText(Path(font).stem))
+    fonts.activated.emit(fonts.currentIndex())
+    word = form.findChild(QtGui.QLineEdit, "lineEdit1")
+    word.setText("Miller")
+    word.textEdited.emit("Miller")
+    mouse(-46, 0)
+    mouse(20, 0, press=False)
+    mouse(46, 0, press=False)
+    settle()
+    Gui.getMainWindow().grab().save(os.path.join(OUT, "house-1-text.png"))
+    Gui.ActiveDocument.resetEdit()
+    close(doc)
+
+
+def house_sign_example():
+    if not Gui.Command.get("Sketcher_CreateText"):
+        raise RuntimeError("house_sign needs FreeCAD 26.3")
+    font = os.environ["VCARVE_SIGN_FONT"]
+    draw_name_shot(font)
+    doc = App.newDocument("HouseSign")
+    sk = doc.addObject("Sketcher::SketchObject", "Sign")
+    frame(sk, 134, 74, 10)
+    frame(sk, 129, 69, 7.5)
+    for side in (-1, 1):
+        leaf(sk, side * 4, side * 30, -11, 2.6)
+    sk.addGeometry(Part.Circle(App.Vector(0, -11, 0), App.Vector(0, 0, 1), 1.8))
+    sketch_text(sk, "EST. 1926", font, 40, -26)
+    sketch_text(sk, "Miller", font, 92, 0)
+    doc.recompute()
+    window("house-2-sketch")
+    job = new_job(doc, [sk])
+    Gui.Selection.clearSelection()
+    Gui.Selection.addSelection(job.Model.Group[0])
+    Gui.runCommand("CAM_VCarvePair")
+    settle()
+    vcarve = job.Operations.Group[-1]
+    panel = vcarve.ViewObject.Proxy.panel
+    page = next(p for p in panel.featurePages if hasattr(p.form, "FlatDepth"))
+    page.form.FlatDepth.setProperty("rawValue", 1.5)
+    for p in panel.featurePages:
+        p.setDirty()
+    panel.accept()
+    doc.recompute()
+    sk.ViewObject.Visibility = False
+    view3d("house-3-paths", "Top")
+    board = (-72, -42, 72, 42)
+    relief("house-4-relief", list(job.Operations.Group), vcarve.StartDepth.Value, board)
+
+    # Change the name as a user does: double-click a letter, type, OK, close the sketch.
+    before = vcarve.Path.toGCode()
+    Gui.ActiveDocument.setEdit(sk)
+    settle(800)
+    Gui.SendMsgToActiveView("ViewFit")
+    settle()
+
+    def rename():
+        dialog = QtGui.QApplication.activeModalWidget()
+        if dialog is None:
+            return QtCore.QTimer.singleShot(200, rename)
+        dialog.findChild(QtGui.QLineEdit, "lineEdit_text").setText("Rosewood")
+        settle(300)
+        dialog.grab().save(os.path.join(OUT, "house-5-edit.png"))
+        next(b for b in dialog.findChildren(QtGui.QPushButton) if "OK" in b.text()).click()
+    QtCore.QTimer.singleShot(400, rename)
+    mouse(-43.5, 15, double=True)  # on the stem of the M
+    settle(1000)
+    box = next(b for b in Gui.getMainWindow().findChildren(QtGui.QDialogButtonBox) if b.isVisible())
+    next(b for b in box.buttons() if "OK" in b.text()).click()
+    settle(1000)
+    assert vcarve.Path.toGCode() != before, "the toolpath did not follow the new name"
+    relief("house-6-rosewood", list(job.Operations.Group), vcarve.StartDepth.Value, board)
+    close(doc)
+
+
 def close(doc):
     App.closeDocument(doc.Name)
     settle()
@@ -312,8 +456,8 @@ def run():
         for r in ours[1:]:
             rect = rect.united(r)
         bar.grab(rect.adjusted(-4, -4, 4, 4)).save(os.path.join(OUT, "install-toolbar.png"))
-        for example in (text_example, inlay_example, photo_example):
-            example()
+        for name in os.environ["VCARVE_EXAMPLES"].split():
+            globals()[name + "_example"]()
         result = "SHOTS-OK\n"
     except BaseException:
         result = traceback.format_exc()

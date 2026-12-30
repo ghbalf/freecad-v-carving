@@ -10,11 +10,13 @@ through the usual Jobs, tool controllers, simulator and post processors.
 
 1. **[Installation](Installation.md)**: install the addon and check that it loaded.
 2. **[Getting started](Getting-Started.md)**: carve a word into a board, step by step.
-3. **[V-Carve Flat and Clearance](V-Carve-Flat.md)**: how flat depth, clearance and rest machining work,
+3. **[A house sign](House-Sign.md)**: a name in a frame, with the Sketcher's own text tool; change the name and
+   the toolpaths follow. Needs FreeCAD 26.3.
+4. **[V-Carve Flat and Clearance](V-Carve-Flat.md)**: how flat depth, clearance and rest machining work,
    with every property.
-4. **[Inlays](Inlays.md)**: a pocket and a matching plug, and the fit check.
-5. **[Photo V-carving](Photo-V-Carving.md)**: a picture as grooves whose depth follows its darkness.
-6. **[Troubleshooting](Troubleshooting.md)**: messages, common mistakes and known limitations.
+5. **[Inlays](Inlays.md)**: a pocket and a matching plug, and the fit check.
+6. **[Photo V-carving](Photo-V-Carving.md)**: a picture as grooves whose depth follows its darkness.
+7. **[Troubleshooting](Troubleshooting.md)**: messages, common mistakes and known limitations.
 
 ## What it does
 
