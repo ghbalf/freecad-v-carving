@@ -4,6 +4,9 @@ All notable changes to V-Carve Flat. The format follows [Keep a Changelog](https
 
 ## [Unreleased]
 
+### Added
+- User guide: a tutorial for a house sign made with the Sketcher's new Text tool (FreeCAD 26.3).
+
 ## [0.5.0] - 2026-12-29
 
 ### Added

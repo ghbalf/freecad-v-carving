@@ -16,6 +16,9 @@ from other Draft objects.
 
 ![The text as a sketch](images/text-1-sketch.png)
 
+> **On FreeCAD 26.3** you can also write the text straight into a sketch and change it later: see
+> [A house sign with sketch text](House-Sign.md).
+
 > **Letters must not touch.** A sketch's outlines may lie inside each other (the counter of an "a") but must
 > not cross or touch. Script fonts often join their letters; pick a font with separate letters or put touching
 > letters in separate sketches.
@@ -59,6 +62,7 @@ the V-carve op: zero Z on the board's top for both tools.
 
 ## Next
 
+- [A house sign with sketch text](House-Sign.md): the Sketcher's own text tool (FreeCAD 26.3).
 - [V-Carve Flat and Clearance](V-Carve-Flat.md): what each property does, rest machining with a second end mill.
 - [Inlays](Inlays.md): carve the same sketch as a pocket and a plug of another wood.
 - [Photo V-carving](Photo-V-Carving.md): carve a picture.
